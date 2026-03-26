@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>{{ form.instance.pk|yesno:"Edit Destination,Add New Destination" }}</h1>
+
+<form method="post" class="destination-form" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="form-group">
+    {{ form.name.label_tag }}<br>
+    {{ form.name }}
+  </div>
+
+  <div class="form-group">
+    {{ form.country.label_tag }}<br>
+    {{ form.country }}
+  </div>
+
+  <div class="form-group">
+    {{ form.type.label_tag }}<br>
+    {{ form.type }}
+  </div>
+
+    <div class="form-group">
+    {{ form.image.label_tag }}<br>
+    {{ form.image }}
+  </div>
+
+  <div class="form-group">
+    {{ form.rating.label_tag }}<br>
+    {{ form.rating }}
+  </div>
+
+  <div class="form-group">
+    {{ form.description.label_tag }}<br>
+    {{ form.description }}
+  </div>
+
+
+
+  <button type="submit" class="btn-save">Save</button>
+  <br>
+  <a href="{% url 'destination_list' %}" class="btn-back">Back to List</a>
+</form>
+{% endblock %}

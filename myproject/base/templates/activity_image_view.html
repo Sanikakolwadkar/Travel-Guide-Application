@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>{{ activity.name }}</h1>
+
+{% if activity.image %}
+  <img src="{{ activity.image.url }}" alt="{{ activity.name }}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 20px;">
+{% else %}
+  <p><em>No image available</em></p>
+{% endif %}
+
+<table class="activity-detail-table">
+  <tr>
+    <th>Location</th>
+    <td>{{ activity.location }}</td>
+  </tr>
+  <tr>
+    <th>Difficulty</th>
+    <td>{{ activity.difficulty }}</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>{{ activity.description }}</td>
+  </tr>
+</table>
+
+<a href="{% url 'activity_list' %}" class="btn-back">Back to Activities</a>
+{% endblock %}

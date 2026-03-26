@@ -1,0 +1,69 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Deleted Activities</h2>
+<br>
+<a href="{% url 'activity_list' %}" class="back-link">Back</a>
+<style>
+.btn-delete-perm {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #c0392b;  /* Strong red */
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-delete-perm:hover {
+  background-color: #e74c3c;  /* Brighter red on hover */
+}
+</style>
+
+{% if data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Difficulty</th>
+                <th>Location</th>
+                <th>Image</th>
+                <th>Destination</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>{{ i.difficulty }}</td>
+                    <td>{{i.location}}</td>
+                    <td>
+                        {% if i.image %}
+                            <img src="{{ i.image.url }}" alt="{{ i.name }}" style="width: 100px; height: auto; border-radius: 4px;">
+                        {% else %}
+                            <em>No image</em>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ i.destination }}</td>
+                    
+                    <td>
+                        <a href="{% url 'activity_restore' i.id %}" class="restore-link">Restore</a> 
+                        <br>
+                        <br>
+                        <a href="{% url 'activity_delete_permanent' i.id %}" class="btn-delete-perm">Delete Permanently</a> 
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="text-align:center;">No deleted activities found.</p>
+{% endif %}
+
+{% endblock %}

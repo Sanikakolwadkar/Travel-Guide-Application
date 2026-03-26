@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>Registration Page</h2>
+{% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <!-- each and every field as the parameter -->
+    {{form.as_p}}
+    <button type="submit">Register</button>
+    <p>Already have an account? <a href="{% url 'signin' %}">Login</a></p>
+</form>
+
+{% endblock %}

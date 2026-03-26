@@ -1,0 +1,24 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>Profile Page</h2>
+
+<table class="profile-table">
+  <tr>
+    <th>Name</th>
+    <td>{{ request.user.first_name }} {{ request.user.last_name }}</td>
+  </tr>
+  <tr>
+    <th>Email</th>
+    <td>{{ request.user.email }}</td>
+  </tr>
+  <tr>
+    <th>Username</th>
+    <td>{{ request.user.username }}</td>
+  </tr>
+</table>
+
+<div class="profile-actions">
+  <a href="{% url 'update_profile' %}" class="btn-profile">Update Profile</a>
+  <a href="{% url 'update_password' %}" class="btn-profile">Update Password</a>
+</div>
+{% endblock %}

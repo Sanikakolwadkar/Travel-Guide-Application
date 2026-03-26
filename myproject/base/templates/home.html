@@ -1,0 +1,28 @@
+{% extends 'main.html' %}
+
+{% block content %}
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <section class="home-intro">
+    <h1>Travel Guide</h1>
+    <p>
+      Welcome to <strong>Travel Guide</strong>, your trusted companion for discovering breathtaking destinations, exciting activities, and hidden gems around the world.
+    </p>
+    <ul>
+      <li>🌍 <strong>Top Destinations</strong> — From iconic cities to offbeat trails</li>
+      <li>🏞 <strong>Local Activities</strong> — Find things to do that match your style</li>
+      <li>✏️ <strong>Add Your Own Tips</strong> — Share your experiences with fellow explorers</li>
+    </ul>
+    <p>
+      Start your journey today — because adventure is just a click away!
+    </p>
+  </section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Are you sure you want to restore {{i.name}} ?</h2>
+<form action="" method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, Restore</button>
+
+</form>
+<a href="{% url 'activity_list' %}">Back</a>
+
+{% endblock %}

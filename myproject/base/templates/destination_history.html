@@ -1,0 +1,62 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Deleted Destinations</h2>
+<br>
+<a href="{% url 'destination_list' %}" class="back-link">Back</a>
+<style>
+.btn-delete-perm {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #c0392b;  /* Strong red */
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-delete-perm:hover {
+  background-color: #e74c3c;  /* Brighter red on hover */
+}
+</style>
+
+{% if data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Country</th>
+                <th>Description</th>
+                <th>Rating</th>
+                <th>Type</th>
+                <th>Action</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.country }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>{{ i.rating }}</td>
+                    <td>{{ i.type }}</td>
+                    
+                    <td>
+                        <a href="{% url 'destination_restore' i.id %}" class="restore-link">Restore</a> |
+                        <br>
+                        <br>
+                        <a href="{% url 'destination_delete_permanent' i.id %}" class="btn-delete-perm">Delete Permanently</a>
+                       
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="text-align:center;">No deleted destinations found.</p>
+{% endif %}
+
+{% endblock %}

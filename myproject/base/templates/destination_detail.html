@@ -1,0 +1,119 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>{{ destination.name }}</h1>
+
+{% if destination.image %}
+  <img src="{{ destination.image.url }}" alt="{{ destination.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+{% else %}
+  <p><em>No image available for this destination.</em></p>
+{% endif %}
+
+<style>
+.destination-info {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.destination-info p {
+  display: table-row;
+}
+
+.destination-info strong,
+.destination-info span {
+  display: table-cell;
+  padding: 6px 10px;
+  border-bottom: 1px solid #222;
+  color: black;
+}
+
+.activities-table {
+  width: 80%;
+  margin: 0 auto 20px auto;
+  border-collapse: collapse;
+  background-color: #222;
+  color: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.activities-table th, .activities-table td {
+  padding: 10px;
+  border: 1px solid #444;
+  text-align: center;
+}
+
+.activities-table th {
+  background-color: #333;
+  font-weight: bold;
+}
+
+.activities-table img {
+  max-height: 80px;
+  border-radius: 4px;
+
+}
+
+.activities-table td.highlight {
+  background-color: #000;  /* Solid black background */
+  color: #fff;             /* White text for contrast */
+}
+
+.activity-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 120px;  /* Medium size image */
+  max-height: 80px;
+  border-radius: 4px;
+}
+</style>
+
+<div class="destination-info">
+  <p><strong>Country:</strong><span>{{ destination.country }}</span></p>
+  <p><strong>Type:</strong><span>{{ destination.type }}</span></p>
+  <p><strong>Rating:</strong><span>{{ destination.rating }}</span></p>
+</div>
+
+<p style="color: black;"><strong>Description:</strong></p>
+<p style="color: black;">{{ destination.description }}</p>
+
+<h2>Activities</h2>
+
+{% if destination.activities.exists %}
+  <table class="activities-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Location</th>
+        <th>Difficulty</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for activity in destination.activities.all %}
+        <tr>
+          <td>{{ activity.name }}</td>
+          <td>
+            {% if activity.image %}
+              <img src="{{ activity.image.url }}" alt="{{ activity.name }}">
+            {% else %}
+              <em>No image</em>
+            {% endif %}
+          </td>
+         <td class="highlight">{{ activity.location }}</td>
+         <td class="highlight">{{ activity.difficulty }}</td>
+         <td class="highlight">${{ activity.price|floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p style="text-align:center;"><em>No activities found for this destination.</em></p>
+{% endif %}
+
+<a href="{% url 'destination_list' %}" class="btn-back">Back to List</a>
+{% endblock %}
